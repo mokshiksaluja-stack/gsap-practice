@@ -1,0 +1,23 @@
+body{
+    background-color: black;
+    color: white;
+}
+.nav{
+    /* height: 100px;
+    width:100%; */
+    /* background-color: red; */
+    display:flex;
+    justify-content: space-between;
+    padding: 20px 30px;
+}
+.part2{
+    display:flex;
+    gap:50px;
+    
+}
+h1{
+    position:absolute;
+    top:40%;
+    left:30%;
+    font-size: 60px;
+}

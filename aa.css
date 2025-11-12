@@ -1,0 +1,89 @@
+/* COMBINED.CSS */
+
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: white; /* Start with a clean white background */
+    color: black;
+    height: 100%;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* SECTION 1 - HERO */
+.section1 {
+    height: 100vh;
+    width: 100%;
+    background-color: white;
+    position: relative;
+    color: black;
+}
+/* ... all other .section1, nav, .part2, .center, .c1, .c2, .bottom styles from your website.css ... */
+
+/* SECTION 2 - MARQUEE */
+#marquee {
+    height: auto;
+    width: 100%;
+    background-color: black;
+    padding: 3vw 0;
+}
+.move {
+    background-color: #d8ff04;
+    display: flex;
+    white-space: nowrap; /* Prevents text from wrapping */
+    overflow-x: hidden;
+}
+.marque {
+    display: flex;
+    align-items: center;
+    gap: 3vw;
+    padding: 0 1.5vw;
+    flex-shrink: 0;
+    transform: translate(-100%);
+}
+.marque h1 {
+    font-size: 70px;
+    color: black;
+}
+.marque img {
+    height: 80px;
+}
+
+/* SECTION 3 - SERVICES */
+#services {
+    height: auto;
+    width: 100%;
+    background-color: white;
+    padding: 40px 0;
+}
+.services-header {
+    padding: 40px 60px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+/* ... all other .services, .container, .elem, .elem-black styles from your website.css ... */
+
+/* SECTION 4 - INTERACTIVE GYM BODY */
+#interactive-gym {
+    height: 100vh;
+    width: 100%;
+    background: #000;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+.container-gym { /* Renamed from .container */
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* ... all other .image-stack, .body-img, .hotspot, .panel styles from your style.css ... */

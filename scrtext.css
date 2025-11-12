@@ -1,0 +1,43 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    
+}
+body{
+    background-color: black;
+    height: 100%;
+    width:100%
+}
+
+#page1,#page2,#page3{
+    height: 100vh;
+    width: 100%;
+    /* color:white; */
+}
+
+.move{
+    background-color: #d8ff04;
+    display: flex;
+    padding: 3vw 0;
+    height: 60px;
+    /* overflow-x: hidden; */
+}
+
+.marque{
+    display: flex;
+    align-items: center;
+    gap:3vw;
+    padding:0, 1.5vw;
+    background-color: red;
+    flex-shrink: 0;
+    transform: translate(-100%);
+
+}
+.marque h1{
+    font-size: 70px;
+
+}
+.marque img{
+    height: 80px;
+}

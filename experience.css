@@ -1,0 +1,33 @@
+html,body{
+    height: 100%;
+    margin:0;
+
+}
+body{
+    overflow-x: hidden;
+}
+.p1{
+    height: 100%;
+    width:100%;
+    background-color: bisque;
+}
+.p2{
+    height: 100%;
+    width:100%;
+    background-color: aqua;
+    display:flex;
+    align-items: center;
+    justify-content: center;
+
+}
+.p3{
+    height: 100%;
+    width:100%;
+    background-color: bisque;
+}
+.p2 h1{
+
+     font-size: 40vw; /* abb jo page ke bahar ja raha hai vo show nahi ho raha to uske lie  */
+     text-transform: uppercase;
+     background-color: red;
+}

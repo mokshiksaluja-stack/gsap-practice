@@ -1,0 +1,15 @@
+body{
+    background-color: black;
+    display:flex;
+    text-align: center;
+    justify-content: space-around;
+}
+h1{
+    font-size: 100px;
+    color: white;
+    
+   
+}
+h1 span{
+    display: inline-block;
+}

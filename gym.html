@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chest Shape Div (with green border)</title>
+  <style>
+    :root{
+      --size: 420px; /* change this to scale the whole chest */
+    }
+
+    /* Page layout */
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#0f1724;
+      font-family:system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:#e6eef8;
+    }
+
+    .wrap{
+      width: min(var(--size), 90vw);
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      align-items:center;
+    }
+
+    /* container that conceptually is the "div" shaped like the chest */
+    .chest-container{
+      width:100%;
+      /* preserve aspect ratio of the SVG by setting height via aspect-ratio */
+      aspect-ratio: 1 / 1;
+      display:grid;
+      place-items:center;
+      background: transparent;
+      /* optional subtle outer glow so the green border pops on dark backgrounds */
+      filter: drop-shadow(0 8px 22px rgba(0,0,0,0.6));
+    }
+
+    /* make the svg responsive inside the container */
+    svg.chest-svg{
+      width: 90%;
+      height: auto;
+      display:block;
+    }
+
+    /* small caption */
+    .caption{
+      font-size:14px;
+      opacity:0.85;
+      text-align:center;
+    }
+
+    /* accessibility focus style if user tabs to the SVG container */
+    .chest-container:focus-within{
+      outline: 4px solid rgba(0,255,0,0.08);
+      outline-offset:6px;
+      border-radius: 14px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <!-- This is the "div" that holds the shaped chest SVG. 
+         The SVG itself draws the chest-like outline so the border follows the shape. -->
+    <div class="chest-container" role="img" aria-label="Chest-shaped decorative block with green border" tabindex="0">
+      <!-- SVG chest: stroke = green border, fill = gradient -->
+      <svg class="chest-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <defs>
+          <!-- gradient that mimics skin shading -->
+          <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f0c7a2"/>
+            <stop offset="55%" stop-color="#d09a6b"/>
+            <stop offset="100%" stop-color="#8c5a3d"/>
+          </linearGradient>
+
+          <!-- optional inner highlight -->
+          <radialGradient id="highlight" cx="40%" cy="25%" r="60%">
+            <stop offset="0%" stop-color="rgba(255,255,255,0.30)"/>
+            <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+          </radialGradient>
+
+          <!-- thin inner shadow -->
+          <filter id="softInnerShadow" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="10" stdDeviation="18" flood-color="#000" flood-opacity="0.35"/>
+          </filter>
+        </defs>
+
+        <!-- Main chest shape path:
+             stroke = green border that follows the chest outline exactly.
+             The path is intentionally smooth/curvy so it looks organic.
+        -->
+        <path
+          d="M40 50
+             C80 10,220 10,260 50
+             C230 100,200 150,150 260
+             C100 150,70 100,40 50 Z"
+          fill="url(#skinGrad)"
+          stroke="limegreen"
+          stroke-width="6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+          filter="url(#softInnerShadow)"
+        />
+
+        <!-- subtle highlight layer blended on top -->
+        <path
+          d="M48 60
+             C85 30,215 30,252 60
+             C220 95,195 135,150 220
+             C105 135,80 95,48 60 Z"
+          fill="url(#highlight)"
+          opacity="0.6"
+          style="mix-blend-mode:soft-light;"
+        />
+
+        <!-- optional faint muscle lines (decorative) -->
+        <g opacity="0.18" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M110 120 C130 110,150 110,170 120" fill="none"/>
+          <path d="M95 165 C120 150,180 150,205 165" fill="none"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="caption">
+      Chest-shaped div (SVG) with a green border. Change <code>--size</code> in the CSS to resize.
+    </div>
+  </main>
+</body>
+</html>
